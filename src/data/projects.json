@@ -2,10 +2,6 @@
   "CV": [
     "/projects/CV-FaisaAditya.pdf"
   ],
-  "dual": [
-    "/projects/dual-view-contrastive.svg",
-    "/projects/dual-view-preview.png"
-  ],
   "FREE": [
     "/projects/FREE01.png",
     "/projects/FREE02.jpg",
@@ -14,6 +10,13 @@
     "/projects/FREE05.png",
     "/projects/FREE06.jpg",
     "/projects/FREE07.png"
+  ],
+  "Resume": [
+    "/projects/Resume-Faisa-Aditya.pdf"
+  ],
+  "dual": [
+    "/projects/dual-view-contrastive.svg",
+    "/projects/dual-view-preview.png"
   ],
   "knowledgehub": [
     "/projects/knowledgehub-ai-preview.png",
@@ -30,8 +33,5 @@
   ],
   "portfolio": [
     "/projects/portfolio-preview.png"
-  ],
-  "Resume": [
-    "/projects/Resume-Faisa-Aditya.pdf"
   ]
 }
