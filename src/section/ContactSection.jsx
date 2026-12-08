@@ -1,58 +1,65 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, MapPin, Github } from "lucide-react";
-import emailjs from "@emailjs/browser";
+import {
+  LIMITS,
+  cooldownLeft,
+  looksLikeBot,
+  sendContact,
+  validate,
+} from "../lib/contactForm";
 
 const ContactSection = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState({
     loading: false,
     success: false,
-    error: false,
+    error: "",
   });
+  const honeypotRef = useRef(null);
+  const startedAtRef = useRef(0);
 
   const handleChange = (e) => {
+    if (!startedAtRef.current) startedAtRef.current = Date.now();
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const sendEmail = (e) => {
+  const fail = (error) => setStatus({ loading: false, success: false, error });
+
+  const sendEmail = async (e) => {
     e.preventDefault();
-    setStatus({ loading: true, success: false, error: false });
+    if (status.loading) return;
 
-    const ownerParams = {
-      from_name: form.name,
-      from_email: form.email,
-      message: form.message,
-      time: new Date().toLocaleString("id-ID"),
-    };
-
-    const autoReplyParams = {
-      from_name: form.name,
-      reply_to: form.email,
-    };
-
-    const sendToOwner = emailjs.send(
-      "service_1bngjad",
-      "template_7l4tl0q",
-      ownerParams,
-      "BmzZb2-3S1hOFYtUt",
-    );
-
-    const sendAutoReply = emailjs.send(
-      "service_1bngjad",
-      "template_l1hghoh",
-      autoReplyParams,
-      "BmzZb2-3S1hOFYtUt",
-    );
-
-    Promise.all([sendToOwner, sendAutoReply])
-      .then(() => {
-        setStatus({ loading: false, success: true, error: false });
-        setForm({ name: "", email: "", message: "" });
+    // Bots: pretend it worked so they don't retry.
+    if (
+      looksLikeBot({
+        honeypot: honeypotRef.current?.value,
+        startedAt: startedAtRef.current,
       })
-      .catch(() => {
-        setStatus({ loading: false, success: false, error: true });
-      });
+    ) {
+      setStatus({ loading: false, success: true, error: "" });
+      return;
+    }
+
+    const invalid = validate(form);
+    if (invalid) return fail(invalid);
+
+    const wait = cooldownLeft();
+    if (wait > 0) {
+      return fail(
+        `Please wait ${Math.ceil(wait / 1000)}s before sending another message.`,
+      );
+    }
+
+    setStatus({ loading: true, success: false, error: "" });
+    try {
+      await sendContact(form);
+      setStatus({ loading: false, success: true, error: "" });
+      setForm({ name: "", email: "", message: "" });
+      startedAtRef.current = 0;
+    } catch {
+      fail("Something went wrong. Please try again.");
+    }
   };
 
   return (
@@ -131,8 +138,16 @@ const ContactSection = () => {
 
           <form
             onSubmit={sendEmail}
+            noValidate
             className="rounded-3xl border border-white/10 bg-secondary-bg/80 p-6"
           >
+            {/* Honeypot: hidden from people, bots fill it in. */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+              <label>
+                Website
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" ref={honeypotRef} defaultValue="" />
+              </label>
+            </div>
             <div className="grid gap-4">
               <div>
                 <label className="mb-2 block text-sm font-medium text-text-primary">
@@ -142,6 +157,7 @@ const ContactSection = () => {
                   type="text"
                   name="name"
                   required
+                  maxLength={LIMITS.name}
                   value={form.name}
                   onChange={handleChange}
                   className="w-full rounded-3xl border border-white/10 bg-primary-bg px-4 py-3 text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent"
@@ -156,6 +172,7 @@ const ContactSection = () => {
                   type="email"
                   name="email"
                   required
+                  maxLength={LIMITS.email}
                   value={form.email}
                   onChange={handleChange}
                   className="w-full rounded-3xl border border-white/10 bg-primary-bg px-4 py-3 text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent"
@@ -169,6 +186,8 @@ const ContactSection = () => {
                 <textarea
                   name="message"
                   required
+                  minLength={LIMITS.minMessage}
+                  maxLength={LIMITS.message}
                   rows="5"
                   value={form.message}
                   onChange={handleChange}
@@ -184,13 +203,13 @@ const ContactSection = () => {
                 {status.loading ? "Sending..." : "Send Message"}
               </button>
               {status.success && (
-                <p className="text-sm text-emerald-300">
+                <p role="status" className="text-sm text-emerald-300">
                   Message sent successfully.
                 </p>
               )}
               {status.error && (
-                <p className="text-sm text-red-400">
-                  Something went wrong. Please try again.
+                <p role="alert" className="text-sm text-red-400">
+                  {status.error}
                 </p>
               )}
             </div>
