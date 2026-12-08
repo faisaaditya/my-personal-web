@@ -2,7 +2,6 @@ import PropTypes from "prop-types";
 import {
   MapPin,
   Globe2,
-  Clock,
   Download,
   Github,
   MessageSquare,
