@@ -1,5 +1,7 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight, Github } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import PropTypes from "prop-types";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Github, X } from "lucide-react";
 
 const projects = [
   {
@@ -74,131 +76,228 @@ const projects = [
   },
 ];
 
-const ProjectSection = () => {
-  return (
-    <motion.section
-      id="projects"
-      className="mx-auto w-full rounded-3xl bg-gradient-to-br from-white/10 to-white/5 p-[1px] shadow-[0_0_25px_rgba(255,255,255,0.06)] scroll-mt-24"
-      initial={{ opacity: 0, y: 15 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-    >
-      <div className="rounded-3xl bg-primary-bg p-6 sm:p-8 lg:p-10">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">
-            Projects
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold text-text-primary sm:text-4xl">
-            Case Studies
-          </h2>
-          <p className="mt-4 text-sm text-text-secondary">
-            Detailing the problem statements, architectural solutions, and engineering outcomes.
-          </p>
-        </div>
+const ease = [0.22, 1, 0.36, 1];
 
-        <div className="mt-8 grid gap-8 md:grid-cols-1 xl:grid-cols-2">
-          {projects.map((project, index) => (
-            <motion.article
-              key={project.title}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 * index, duration: 0.4 }}
-              whileHover={{ y: -6, scale: 1.005 }}
-              className="overflow-hidden rounded-3xl border border-white/10 bg-secondary-bg/80 hover:shadow-lg hover:shadow-white/[0.01] flex flex-col justify-between"
-            >
-              <div>
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="h-56 w-full object-cover border-b border-white/10"
-                />
+const Label = ({ children }) => (
+  <h4 className="text-xs font-medium uppercase tracking-[0.08em] text-muted">
+    {children}
+  </h4>
+);
 
-                <div className="p-5 sm:p-6 space-y-4">
-                  <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-text-secondary/70">
-                      {project.eyebrow}
-                    </span>
-                    <h3 className="text-2xl font-bold text-text-primary mt-1">
-                      {project.title}
-                    </h3>
-                  </div>
+Label.propTypes = { children: PropTypes.node };
 
-                  <div className="text-sm space-y-2 border-l-2 border-accent/40 pl-3">
-                    <p className="text-text-secondary">
-                      <strong className="text-text-primary/95 text-xs font-semibold uppercase tracking-wider block mb-0.5">Problem</strong>
-                      {project.problem}
-                    </p>
-                    <p className="text-text-secondary">
-                      <strong className="text-text-primary/95 text-xs font-semibold uppercase tracking-wider block mb-0.5">Solution Approach</strong>
-                      {project.solution}
-                    </p>
-                  </div>
-
-                  <div className="text-sm">
-                    <strong className="text-text-primary/95 text-xs font-semibold uppercase tracking-wider block mb-1">Architecture Summary</strong>
-                    <p className="text-text-secondary">{project.architecture}</p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-white/5 bg-primary-bg px-2.5 py-1 text-xs font-medium text-text-secondary"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="pt-2">
-                    <strong className="text-text-primary/95 text-xs font-semibold uppercase tracking-wider block mb-2">Key Highlights</strong>
-                    <ul className="space-y-1.5 text-sm text-text-secondary">
-                      {project.highlights.map((highlight) => (
-                        <li key={highlight} className="flex gap-2 items-start">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {project.impact && (
-                    <div className="mt-3 rounded-2xl bg-white/5 border border-white/10 p-3.5 text-sm font-semibold text-text-primary">
-                      {project.impact}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-6 pt-0 flex flex-wrap gap-3">
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-3xl border border-white/10 bg-primary-bg px-4 py-2.5 text-sm font-semibold text-text-primary transition hover:bg-accent hover:text-primary-bg"
-                >
-                  <Github className="h-4 w-4" />
-                  GitHub
-                </a>
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-3xl border border-white/10 bg-primary-bg px-4 py-2.5 text-sm font-semibold text-text-primary transition hover:bg-accent hover:text-primary-bg"
-                  >
-                    <ArrowUpRight className="h-4 w-4" />
-                    Live Demo
-                  </a>
-                )}
-              </div>
-            </motion.article>
-          ))}
-        </div>
+const ProjectCard = ({ project, index, onOpen }) => (
+  <motion.button
+    type="button"
+    onClick={onOpen}
+    initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
+    whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+    viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+    transition={{ duration: 0.8, delay: index === 0 ? 0.15 : 0, ease }}
+    className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-surface text-left ring-1 ring-inset ring-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 lg:aspect-[5/4]"
+    aria-label={`Open case study: ${project.title}`}
+  >
+    <img
+      src={project.image}
+      alt=""
+      loading={index === 0 ? "eager" : "lazy"}
+      className="h-full w-full object-cover object-left-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+    />
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
+    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
+      <div>
+        <p className="text-lg font-medium leading-tight tracking-tight text-white">
+          {project.title}
+        </p>
+        <p className="mt-0.5 text-sm text-white/70">{project.eyebrow}</p>
       </div>
-    </motion.section>
+      <span className="hidden shrink-0 translate-y-2 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-canvas opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:inline-flex">
+        View case study <ArrowUpRight className="h-3.5 w-3.5" />
+      </span>
+    </div>
+  </motion.button>
+);
+
+ProjectCard.propTypes = {
+  project: PropTypes.object.isRequired,
+  index: PropTypes.number.isRequired,
+  onOpen: PropTypes.func.isRequired,
+};
+
+const ProjectPanel = ({ project, onClose }) => {
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-50 flex justify-end"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
+    >
+      <button
+        type="button"
+        aria-label="Close"
+        onClick={onClose}
+        className="absolute inset-0 cursor-default bg-black/60 backdrop-blur-sm"
+      />
+      <motion.article
+        role="dialog"
+        aria-modal="true"
+        aria-label={project.title}
+        initial={{ x: "100%" }}
+        animate={{ x: 0 }}
+        exit={{ x: "100%" }}
+        transition={{ duration: 0.5, ease }}
+        className="no-scrollbar relative h-full w-full max-w-[640px] overflow-y-auto bg-canvas"
+      >
+        <div className="sticky top-0 z-10 flex justify-end bg-gradient-to-b from-canvas to-transparent p-4">
+          <button
+            type="button"
+            onClick={onClose}
+            autoFocus
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-raised text-ink transition hover:bg-[#3a3a3a]"
+            aria-label="Close case study"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="px-5 pb-12 sm:px-8">
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full rounded-[10px] bg-surface"
+          />
+
+          <p className="mt-8 text-sm text-muted">{project.eyebrow}</p>
+          <h3 className="mt-1 text-2xl font-medium tracking-tight sm:text-3xl">
+            {project.title}
+          </h3>
+          <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
+            {project.description}
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-canvas transition hover:bg-white/85"
+              >
+                Live Demo <ArrowUpRight className="h-4 w-4" />
+              </a>
+            )}
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-raised px-4 py-2 text-sm font-medium transition hover:bg-[#3a3a3a]"
+            >
+              <Github className="h-4 w-4" /> GitHub
+            </a>
+          </div>
+
+          <hr className="my-8 border-line" />
+
+          <div className="space-y-7 text-[0.95rem] leading-relaxed">
+            <section>
+              <Label>Problem</Label>
+              <p className="mt-2 text-muted">{project.problem}</p>
+            </section>
+            <section>
+              <Label>Solution Approach</Label>
+              <p className="mt-2 text-muted">{project.solution}</p>
+            </section>
+            <section>
+              <Label>Architecture Summary</Label>
+              <p className="mt-2 text-muted">{project.architecture}</p>
+            </section>
+            <section>
+              <Label>Key Highlights</Label>
+              <ul className="mt-2 space-y-1.5 text-muted">
+                {project.highlights.map((h) => (
+                  <li key={h} className="flex gap-2.5">
+                    <span className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-muted" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            {project.impact && (
+              <section>
+                <Label>Impact</Label>
+                <p className="mt-2 text-ink">{project.impact}</p>
+              </section>
+            )}
+            <section>
+              <Label>Technologies</Label>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full bg-raised px-2.5 py-1 text-xs text-ink/90"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </section>
+          </div>
+        </div>
+      </motion.article>
+    </motion.div>
+  );
+};
+
+ProjectPanel.propTypes = {
+  project: PropTypes.object.isRequired,
+  onClose: PropTypes.func.isRequired,
+};
+
+// Project gallery: large image tiles (Kima-style right column). Clicking a
+// tile opens a side panel with the full case study.
+const ProjectSection = () => {
+  const [openIndex, setOpenIndex] = useState(null);
+  const close = useCallback(() => setOpenIndex(null), []);
+
+  return (
+    <section aria-label="Projects" className="lg:p-4">
+      <div className="mb-5 lg:mb-4 lg:px-1 lg:pt-1">
+        <h2 className="text-lg font-medium tracking-tight">Projects.</h2>
+        <p className="mt-2 text-sm text-muted lg:mt-1">
+          Detailing the problem statements, architectural solutions, and
+          engineering outcomes.
+        </p>
+      </div>
+
+      <div className="grid gap-2">
+        {projects.map((project, index) => (
+          <ProjectCard
+            key={project.title}
+            project={project}
+            index={index}
+            onOpen={() => setOpenIndex(index)}
+          />
+        ))}
+      </div>
+
+      <AnimatePresence>
+        {openIndex !== null && (
+          <ProjectPanel project={projects[openIndex]} onClose={close} />
+        )}
+      </AnimatePresence>
+    </section>
   );
 };
 

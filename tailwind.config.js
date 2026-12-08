@@ -4,15 +4,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        "primary-bg": "#121212", // Warna background utama
-        "secondary-bg": "#1a1a1a", // Warna background sekunder
-        "text-primary": "#FFFFFF", // Warna teks utama
-        "text-secondary": "#B0B0B0", // Warna teks sekunder
-        accent: "#444444", // Warna aksen, jika diperlukan
+        canvas: "#121212", // page background
+        surface: "#1c1c1c", // image/card placeholder
+        raised: "#2f2f2f", // chips, inputs
+        line: "rgba(255,255,255,0.08)", // dividers
+        ink: "#FFFFFF", // primary text
+        muted: "#ABABAB", // secondary text
+        live: "#00FF40", // availability dot
       },
       fontFamily: {
-        sans: ["Helvetica", "sans-serif"],
-        serif: ["Garamond", "serif"],
+        sans: ["Switzer", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
+      letterSpacing: {
+        tight: "-0.03em",
+        tighter: "-0.05em",
+      },
+      keyframes: {
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+      },
+      animation: {
+        marquee: "marquee 28s linear infinite",
       },
     },
   },
