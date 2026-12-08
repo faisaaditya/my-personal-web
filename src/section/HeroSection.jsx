@@ -1,115 +1,66 @@
-import { useEffect, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 
-import Navbar from "./Navbar";
 import HomeSection from "./HomeSection";
 import ImpactSection from "./ImpactSection";
 import AboutSection from "./AboutSection";
 import ResumeSection from "./ResumeSection";
 import ProjectSection from "./ProjectSection";
 import ContactSection from "./ContactSection";
-import ProfileCard from "./ProfileCard";
-import SocialLinks from "./SocialLinks";
+import { Divider, Reveal } from "./ui";
 
+// Page shell: on large screens two independently scrolling halves
+// (content on the left, project gallery on the right). On small screens
+// everything stacks into one column with the gallery after the intro.
 const HeroSection = () => {
-  const [activeSection, setActiveSection] = useState("home");
-  const [showBackToTop, setShowBackToTop] = useState(false);
-
-  const handleSectionClick = (section) => {
-    setActiveSection(section);
-    const element = document.getElementById(section);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  useEffect(() => {
-    const sections = Array.from(document.querySelectorAll("section[id]"));
-
-    if (sections.length === 0) {
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntry = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visibleEntry) {
-          const id = visibleEntry.target.id;
-          // Map "impact" back to "home" to keep nav highlighted
-          setActiveSection(id === "impact" ? "home" : id);
-        }
-      },
-      { 
-        rootMargin: "-20% 0px -60% 0px", // Better thresholds for scroll spy
-        threshold: [0.1, 0.3, 0.5, 0.7, 0.9] 
-      },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 400);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  const leftRef = useRef(null);
+  const { scrollYProgress } = useScroll({ container: leftRef });
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
 
   return (
-    <section className="min-h-screen w-full bg-secondary-bg text-text-primary">
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        <div className="grid gap-6 xl:grid-cols-[320px_minmax(0,1fr)]">
-          <aside className="space-y-6 xl:sticky xl:top-6 xl:self-start">
-            <ProfileCard onNavigate={handleSectionClick} />
-            <SocialLinks />
-          </aside>
+    <main className="min-h-screen w-full bg-canvas text-ink lg:grid lg:h-screen lg:grid-cols-2 lg:overflow-hidden">
+      <div
+        ref={leftRef}
+        className="no-scrollbar relative lg:h-screen lg:overflow-y-auto"
+      >
+        <motion.div
+          aria-hidden
+          style={{ scaleX: progress }}
+          className="sticky top-0 z-20 hidden h-[3px] origin-left bg-ink lg:block"
+        />
 
-          <div className="space-y-6">
-            <div className="sticky top-4 z-30">
-              <Navbar
-                activeSection={activeSection}
-                setActiveSection={handleSectionClick}
-              />
-            </div>
+        <div className="mx-auto max-w-[600px] px-5 pb-10 pt-6 sm:px-8 lg:pt-5">
+          <HomeSection />
 
-            <HomeSection setActiveSection={handleSectionClick} />
-            <ImpactSection />
-            <AboutSection />
+          <div className="mt-12 lg:hidden">
             <ProjectSection />
-            <ResumeSection />
-            <ContactSection />
-
-            <footer className="rounded-3xl border border-white/10 bg-primary-bg/80 px-6 py-8 text-center shadow-sm">
-              <p className="text-lg font-semibold text-text-primary">
-                Learning continuously.
-              </p>
-              <p className="mt-2 text-sm text-text-secondary">
-                Building robust AI systems & production-ready web applications.
-              </p>
-            </footer>
           </div>
+
+          <Divider />
+          <AboutSection />
+          <Divider />
+          <ImpactSection />
+          <Divider />
+          <ResumeSection />
+          <Divider />
+          <ContactSection />
+
+          <Reveal as="footer" className="mt-16 border-t border-line pt-6 text-sm text-muted">
+            <p className="text-ink">Learning continuously.</p>
+            <p className="mt-1">
+              Building robust AI systems & production-ready web applications.
+            </p>
+            <p className="mt-6">
+              © {new Date().getFullYear()} Faisa Aditya Athallah
+            </p>
+          </Reveal>
         </div>
       </div>
 
-      {showBackToTop && (
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-accent text-primary-bg shadow-lg transition hover:scale-105"
-          aria-label="Back to top"
-        >
-          <ArrowUp className="h-5 w-5" />
-        </button>
-      )}
-    </section>
+      <div className="no-scrollbar hidden lg:block lg:h-screen lg:overflow-y-auto">
+        <ProjectSection />
+      </div>
+    </main>
   );
 };
 

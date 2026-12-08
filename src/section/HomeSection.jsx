@@ -1,85 +1,124 @@
-import { motion } from "framer-motion";
-import PropTypes from "prop-types";
+import { ArrowDownToLine, Github, Globe2, MapPin } from "lucide-react";
+import profileImage from "../assets/images/fotoProfile.jpg";
+import { Divider, Dot, Reveal } from "./ui";
 
-const HomeSection = ({ setActiveSection }) => {
-  return (
-    <motion.section
-      id="home"
-      className="w-full rounded-3xl bg-gradient-to-br from-white/10 to-white/5 p-[1px] shadow-[0_0_25px_rgba(255,255,255,0.06)] scroll-mt-24"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-    >
-      <div className="rounded-3xl bg-primary-bg p-6 sm:p-8 lg:p-10">
-        <div className="max-w-3xl space-y-6">
-          <div className="flex flex-wrap gap-2">
-            <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-emerald-400 flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Machine Learning Engineer
-            </span>
-            <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-text-secondary">
-              AI Native Fullstack Developer
-            </span>
-          </div>
+const marqueeSkills = [
+  "Python",
+  "PyTorch",
+  "TensorFlow",
+  "Transformer",
+  "GNN",
+  "RAG",
+  "pgvector",
+  "Gemini AI",
+  "Next.js",
+  "React",
+  "Supabase",
+  "PostgreSQL",
+];
 
-          <motion.h1
-            className="text-3xl font-extrabold leading-tight text-text-primary sm:text-4xl md:text-5xl tracking-tight"
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1, duration: 0.5 }}
-          >
-            Building Intelligent Systems <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-text-primary via-text-secondary to-white/40 bg-clip-text text-transparent">
-              for Production Environments.
-            </span>
-          </motion.h1>
-
-          <motion.p
-            className="max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base"
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-          >
-            I specialize in designing and deploying end-to-end intelligent systems, focusing on <strong>Retrieval-Augmented Generation (RAG)</strong> applications, <strong>neural recommendation engines</strong>, and high-performance <strong>fullstack scalable applications</strong> that solve real-world problems.
-          </motion.p>
-
-          <motion.div
-            className="flex flex-col gap-3 sm:flex-row pt-2"
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-          >
-            <motion.button
-              type="button"
-              onClick={() => setActiveSection("projects")}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full rounded-3xl bg-text-primary text-primary-bg px-6 py-3.5 text-sm font-semibold transition hover:bg-text-secondary sm:w-auto shadow-md"
-            >
-              View Projects
-            </motion.button>
-            <motion.a
-              href="/projects/CV-FaisaAditya.pdf"
-              download="CV-FaisaAditya.pdf"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex w-full items-center justify-center rounded-3xl border border-white/10 bg-secondary-bg px-6 py-3.5 text-sm font-semibold text-text-primary transition hover:bg-white/5 sm:w-auto"
-            >
-              Download CV
-            </motion.a>
-          </motion.div>
-        </div>
-      </div>
-    </motion.section>
-  );
+const scrollToContact = () => {
+  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
 };
 
-HomeSection.propTypes = {
-  setActiveSection: PropTypes.func.isRequired,
+const HomeSection = () => {
+  return (
+    <section id="home">
+      <Reveal className="flex items-center gap-3">
+        <img
+          src={profileImage}
+          alt="Faisa Aditya Athallah"
+          className="h-12 w-12 rounded-[10px] object-cover"
+        />
+        <div>
+          <h1 className="text-xl font-medium leading-tight tracking-tight">
+            Faisa Aditya Athallah
+          </h1>
+          <p className="text-sm text-muted">
+            Machine Learning Engineer · AI Native Fullstack Developer
+          </p>
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.08} className="mt-8">
+        <p className="text-[1.375rem] font-medium leading-snug tracking-tight sm:text-2xl">
+          Building intelligent systems{" "}
+          <span className="text-muted">for production environments.</span>
+        </p>
+      </Reveal>
+
+      <Reveal delay={0.14} className="mt-5">
+        <p className="text-[0.95rem] leading-relaxed text-muted">
+          I specialize in designing and deploying end-to-end intelligent
+          systems, focusing on{" "}
+          <span className="text-ink">Retrieval-Augmented Generation (RAG)</span>{" "}
+          applications, <span className="text-ink">neural recommendation engines</span>, and
+          high-performance{" "}
+          <span className="text-ink">fullstack scalable applications</span>{" "}
+          that solve real-world problems.
+        </p>
+      </Reveal>
+
+      <Reveal delay={0.2} className="mt-6 flex flex-wrap items-center gap-y-2 text-sm text-muted">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-live opacity-60" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-live" />
+          </span>
+          Available for work.
+        </span>
+        <Dot />
+        <span className="inline-flex items-center gap-1">
+          <MapPin className="h-3.5 w-3.5" /> Sleman, DI Yogyakarta
+        </span>
+        <Dot />
+        <span className="inline-flex items-center gap-1">
+          <Globe2 className="h-3.5 w-3.5" /> Indonesian / English
+        </span>
+      </Reveal>
+
+      <Reveal delay={0.26} className="mt-7 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={scrollToContact}
+          className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-canvas transition hover:bg-white/85 active:scale-[0.98]"
+        >
+          Get in touch
+        </button>
+        <a
+          href="/projects/CV-FaisaAditya.pdf"
+          download="CV-FaisaAditya.pdf"
+          className="inline-flex items-center gap-1.5 rounded-full bg-raised px-4 py-2 text-sm font-medium text-ink transition hover:bg-[#3a3a3a] active:scale-[0.98]"
+        >
+          <ArrowDownToLine className="h-4 w-4" /> Download CV
+        </a>
+        <a
+          href="https://github.com/Faisaaditya"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-full bg-raised px-4 py-2 text-sm font-medium text-ink transition hover:bg-[#3a3a3a] active:scale-[0.98]"
+        >
+          <Github className="h-4 w-4" /> GitHub
+        </a>
+      </Reveal>
+
+      <Divider />
+
+      <Reveal className="mask-fade-x overflow-hidden" aria-label="Skills">
+        <div className="flex w-max animate-marquee gap-10 hover:[animation-play-state:paused]">
+          {[...marqueeSkills, ...marqueeSkills].map((skill, i) => (
+            <span
+              key={`${skill}-${i}`}
+              aria-hidden={i >= marqueeSkills.length}
+              className="whitespace-nowrap text-2xl font-semibold tracking-tighter text-muted/70"
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
+      </Reveal>
+    </section>
+  );
 };
 
 export default HomeSection;

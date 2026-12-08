@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { Mail, MapPin, Github } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import {
   LIMITS,
   cooldownLeft,
@@ -8,6 +7,13 @@ import {
   sendContact,
   validate,
 } from "../lib/contactForm";
+import { Block, Dot, Reveal } from "./ui";
+
+const socials = [
+  { name: "GitHub", url: "https://github.com/Faisaaditya" },
+  { name: "Twitter/X", url: "https://x.com/Adityaatha_" },
+  { name: "Instagram", url: "https://instagram.com/faisaadityaa" },
+];
 
 const ContactSection = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -62,161 +68,120 @@ const ContactSection = () => {
     }
   };
 
+  const inputClass =
+    "w-full rounded-[10px] border border-transparent bg-raised/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition focus:border-white/20 focus:bg-raised focus:outline-none";
+
   return (
-    <motion.section
-      id="contact"
-      className="mx-auto w-full rounded-3xl bg-gradient-to-br from-white/10 to-white/5 p-[1px] shadow-[0_0_25px_rgba(255,255,255,0.06)] scroll-mt-24"
-      initial={{ opacity: 0, y: 15 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-    >
-      <div className="rounded-3xl bg-primary-bg p-6 sm:p-8 lg:p-10">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">
-            Contact
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold text-text-primary sm:text-4xl">
-            Let&apos;s Build Something Together.
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-text-secondary sm:text-base">
-            Whether you&apos;re looking for a Machine Learning Engineer,
-            Fullstack Developer, or simply want to discuss AI, I&apos;d love to
-            hear from you.
-          </p>
-        </div>
+    <Block id="contact" title="Reach out.">
+      <Reveal>
+        <p className="text-[0.95rem] leading-relaxed text-muted">
+          <span className="text-ink">Let&apos;s build something together.</span>{" "}
+          Whether you&apos;re looking for a Machine Learning Engineer,
+          Fullstack Developer, or simply want to discuss AI, I&apos;d love to
+          hear from you.
+        </p>
+      </Reveal>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="space-y-3">
-            {[
-              {
-                label: "Email",
-                value: "faisaaditya07@gmail.com",
-                icon: Mail,
-                href: "mailto:faisaaditya07@gmail.com",
-              },
-              {
-                label: "Location",
-                value: "Sleman, DI Yogyakarta",
-                icon: MapPin,
-                href: null,
-              },
-              {
-                label: "GitHub",
-                value: "https://github.com/Faisaaditya",
-                icon: Github,
-                href: "https://github.com/Faisaaditya",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              const content = (
-                <div className="flex items-center gap-3 rounded-3xl border border-white/10 bg-secondary-bg p-4 text-text-primary transition hover:bg-accent/10">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent/15 text-accent">
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold">{item.label}</p>
-                    <p className="text-sm text-text-secondary">{item.value}</p>
-                  </div>
-                </div>
-              );
+      <Reveal delay={0.06} className="mt-6 space-y-1.5">
+        <a
+          href="mailto:faisaaditya07@gmail.com"
+          className="group flex items-center gap-2 text-lg font-medium tracking-tight"
+        >
+          <Mail className="h-4 w-4 text-muted" />
+          <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
+            faisaaditya07@gmail.com
+          </span>
+        </a>
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <MapPin className="h-4 w-4" /> Sleman, DI Yogyakarta
+        </p>
+      </Reveal>
 
-              return item.href ? (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {content}
-                </a>
-              ) : (
-                <div key={item.label}>{content}</div>
-              );
-            })}
+      <Reveal delay={0.1} className="mt-5 flex flex-wrap items-center gap-y-1 text-sm">
+        {socials.map((item, i) => (
+          <span key={item.name} className="inline-flex items-center">
+            {i > 0 && <Dot />}
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-muted transition hover:text-ink"
+            >
+              {item.name}
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </span>
+        ))}
+      </Reveal>
+
+      <Reveal delay={0.14}>
+        <form onSubmit={sendEmail} noValidate className="relative mt-8 grid gap-2.5">
+          {/* Honeypot: hidden from people, bots fill it in. */}
+          <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <label>
+              Website
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" ref={honeypotRef} defaultValue="" />
+            </label>
           </div>
-
-          <form
-            onSubmit={sendEmail}
-            noValidate
-            className="rounded-3xl border border-white/10 bg-secondary-bg/80 p-6"
-          >
-            {/* Honeypot: hidden from people, bots fill it in. */}
-            <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-              <label>
-                Website
-                <input type="text" name="website" tabIndex={-1} autoComplete="off" ref={honeypotRef} defaultValue="" />
-              </label>
-            </div>
-            <div className="grid gap-4">
-              <div>
-                <label className="mb-2 block text-sm font-medium text-text-primary">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  maxLength={LIMITS.name}
-                  value={form.name}
-                  onChange={handleChange}
-                  className="w-full rounded-3xl border border-white/10 bg-primary-bg px-4 py-3 text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent"
-                  placeholder="Your name"
-                />
-              </div>
-              <div>
-                <label className="mb-2 block text-sm font-medium text-text-primary">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  maxLength={LIMITS.email}
-                  value={form.email}
-                  onChange={handleChange}
-                  className="w-full rounded-3xl border border-white/10 bg-primary-bg px-4 py-3 text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent"
-                  placeholder="you@example.com"
-                />
-              </div>
-              <div>
-                <label className="mb-2 block text-sm font-medium text-text-primary">
-                  Message
-                </label>
-                <textarea
-                  name="message"
-                  required
-                  minLength={LIMITS.minMessage}
-                  maxLength={LIMITS.message}
-                  rows="5"
-                  value={form.message}
-                  onChange={handleChange}
-                  className="w-full rounded-3xl border border-white/10 bg-primary-bg px-4 py-3 text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent"
-                  placeholder="Tell me about your idea..."
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={status.loading}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-3xl border border-white/10 bg-accent px-6 py-3 text-sm font-semibold text-primary-bg transition hover:bg-accent/90 sm:w-auto"
-              >
-                {status.loading ? "Sending..." : "Send Message"}
-              </button>
-              {status.success && (
-                <p role="status" className="text-sm text-emerald-300">
-                  Message sent successfully.
-                </p>
-              )}
-              {status.error && (
-                <p role="alert" className="text-sm text-red-400">
-                  {status.error}
-                </p>
-              )}
-            </div>
-          </form>
-        </div>
-      </div>
-    </motion.section>
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            <label className="sr-only" htmlFor="contact-name">Name</label>
+            <input
+              id="contact-name"
+              type="text"
+              name="name"
+              required
+              maxLength={LIMITS.name}
+              value={form.name}
+              onChange={handleChange}
+              className={inputClass}
+              placeholder="Your name"
+            />
+            <label className="sr-only" htmlFor="contact-email">Email</label>
+            <input
+              id="contact-email"
+              type="email"
+              name="email"
+              required
+              maxLength={LIMITS.email}
+              value={form.email}
+              onChange={handleChange}
+              className={inputClass}
+              placeholder="you@example.com"
+            />
+          </div>
+          <label className="sr-only" htmlFor="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            required
+            minLength={LIMITS.minMessage}
+            maxLength={LIMITS.message}
+            rows="5"
+            value={form.message}
+            onChange={handleChange}
+            className={`${inputClass} resize-none`}
+            placeholder="Tell me about your idea..."
+          />
+          <div className="mt-1 flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              disabled={status.loading}
+              className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-canvas transition hover:bg-white/85 active:scale-[0.98] disabled:opacity-60"
+            >
+              {status.loading ? "Sending..." : "Send Message"}
+            </button>
+            {status.success && (
+              <p role="status" className="text-sm text-live">Message sent successfully.</p>
+            )}
+            {status.error && (
+              <p role="alert" className="text-sm text-red-400">
+                {status.error}
+              </p>
+            )}
+          </div>
+        </form>
+      </Reveal>
+    </Block>
   );
 };
 
