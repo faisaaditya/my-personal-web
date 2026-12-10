@@ -31,30 +31,32 @@ const projects = [
     githubUrl: "https://github.com/faisaaditya/knowledgehub-ai",
   },
   {
-    title: "Dual View Contrastive Learning (Thesis)",
-    eyebrow: "Machine Learning · Deep Learning Research",
-    description: "Sequential recommendation system using hybrid neural models with self-supervised contrastive learning.",
-    problem: "Captured user preferences in transaction sequences are highly dynamic, noisy, and subject to severe data sparsity issues.",
-    solution: "Designed a recommendation network coupling Transformer blocks (capturing long-term sequential preferences) with Graph Neural Networks (capturing global item-transition relationships) optimized via dual-view contrastive learning.",
+    title: "SimDCL v2: Re-examining My Thesis",
+    eyebrow: "Machine Learning · Reproducible Research",
+    description: "A reproducible re-examination of my thesis model, a dual-view (Transformer + GNN) contrastive learning recommender, which tests whether its reported gains hold under a stricter protocol.",
+    problem: "My thesis reported that fusing a Transformer view and a session-graph GNN view with contrastive learning beats SASRec. Those numbers came from a single seed, baselines trained in a different pipeline, and a notebook with several silent bugs.",
+    solution: "Rebuilt the notebook as a tested Python package, fixed six bugs test-first (B1 to B6), then reran every variant in one shared pipeline with three seeds and paired per-user statistical tests. The two most important thesis bugs can be restored verbatim to check whether they explain the original results.",
+    architecture: "PyTorch package with a reproducible experiment runner (records config, seed, commit and environment; refuses dirty trees and mismatched reruns), a statistics layer (Wilcoxon signed-rank, Holm correction, rank-biserial effect sizes), and branch diagnostics that evaluate trained checkpoints with one branch removed.",
+    highlights: [
+      "Finding: the thesis claim does not reproduce. A plain Transformer branch matches or beats the full dual-view model on all three datasets",
+      "The dual-view model scores 7.9% (LFM-1b) and 5.1% (MovieLens-1M) lower NDCG@10 than its own Transformer branch, and ties on Steam",
+      "Removing contrastive learning changes nothing measurable; it only makes the two branches redundant",
+      "380 tests, golden files for every main variant, and an independent code review per phase",
+    ],
+    impact: "An honest negative result: under the same pipeline and multiple seeds, the thesis's margin disappears. The likeliest cause is a weak baseline from a different pipeline.",
     technologies: [
       "PyTorch",
       "Transformer",
       "GNN",
+      "pytest",
+      "SciPy",
       "MovieLens-1M",
       "Steam",
-      "LFM1b",
+      "LFM-1b",
     ],
-    architecture: "Dual-encoder architecture combining GNN graphs and sequential multi-head attention. Optimized using InfoNCE loss to align representations across different augmentations.",
-    highlights: [
-      "Graph Neural Networks mapping item-to-item global interactions",
-      "Transformer self-attention layers recording sequence dynamics",
-      "Self-supervised contrastive learning framework to regularize sparsity",
-      "Benchmarked on MovieLens-1M, Steam, and LFM1b datasets",
-    ],
-    // impact: "📈 Outperformed baseline recommenders, raising HR@10 and NDCG@10 scores.",
-    image: "/projects/dual-view-preview.png",
+    image: "/projects/simdcl-v2-preview.png",
     liveUrl: null,
-    githubUrl: "https://github.com/faisaaditya/dual-view-contrastive-learning",
+    githubUrl: null,
   },
   {
     title: "Personal Portfolio Website",
@@ -198,14 +200,16 @@ const ProjectPanel = ({ project, onClose }) => {
                 Live Demo <ArrowUpRight className="h-4 w-4" />
               </a>
             )}
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-raised px-4 py-2 text-sm font-medium transition hover:bg-[#3a3a3a]"
-            >
-              <Github className="h-4 w-4" /> GitHub
-            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-raised px-4 py-2 text-sm font-medium transition hover:bg-[#3a3a3a]"
+              >
+                <Github className="h-4 w-4" /> GitHub
+              </a>
+            )}
           </div>
 
           <hr className="my-8 border-line" />
