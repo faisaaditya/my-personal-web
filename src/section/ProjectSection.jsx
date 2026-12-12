@@ -55,23 +55,6 @@ const projects = [
     liveUrl: "https://knowledgehub-ai-mu.vercel.app/",
     githubUrl: "https://github.com/faisaaditya/knowledgehub-ai",
   },
-  {
-    title: "Personal Portfolio Website",
-    eyebrow: "Frontend · This site",
-    description: "The site you are on: a two-column portfolio built with React and Vite, deployed on Vercel.",
-    problem: "A text-only resume does not show the projects behind it.",
-    solution: "A single-page site with a scrolling project gallery and side-panel case studies for each project.",
-    technologies: ["React", "Vite", "Tailwind CSS", "Framer Motion", "EmailJS"],
-    architecture: "Component-based React app on Vercel. The contact form sends email through EmailJS, with basic spam checks in the browser.",
-    highlights: [
-      "Two-column layout: intro on the left, project gallery on the right",
-      "Framer Motion scroll-reveal animations",
-      "Responsive layout from phone to desktop",
-    ],
-    image: "/projects/portfolio-preview.png",
-    liveUrl: "https://faisaaditya.vercel.app/",
-    githubUrl: "https://github.com/Faisaaditya",
-  },
 ];
 
 const ease = [0.22, 1, 0.36, 1];

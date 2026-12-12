@@ -80,14 +80,6 @@ const skillsGroups = [
   },
 ];
 
-const leadership = [
-  {
-    role: "Vice Chairman",
-    org: "Independence Day Committee",
-    detail: "80th & 81st Indonesian Independence Day Celebration",
-  },
-];
-
 const languages = [
   { name: "Indonesian", level: "Native" },
   { name: "English", level: "Intermediate" },
@@ -165,21 +157,6 @@ const ResumeSection = () => {
             </Reveal>
           ))}
         </ol>
-      </Block>
-
-      <Divider />
-
-      <Block title="Leadership.">
-        {leadership.map((item) => (
-          <Reveal key={item.role}>
-            <p className="flex flex-wrap items-center">
-              <span className="font-medium">{item.role}</span>
-              <Dot />
-              <Meta>{item.org}</Meta>
-            </p>
-            <p className="mt-1.5 text-sm text-muted">{item.detail}</p>
-          </Reveal>
-        ))}
       </Block>
 
       <Divider />

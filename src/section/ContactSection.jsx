@@ -11,6 +11,7 @@ import { Block, Dot, Reveal } from "./ui";
 
 const socials = [
   { name: "GitHub", url: "https://github.com/Faisaaditya" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/faisaaditya" },
   { name: "Twitter/X", url: "https://x.com/Adityaatha_" },
   { name: "Instagram", url: "https://instagram.com/faisaadityaa" },
 ];
