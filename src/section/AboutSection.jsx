@@ -2,19 +2,24 @@ import { Block, Divider, Reveal } from "./ui";
 
 const focusAreas = [
   {
-    title: "Machine Learning",
+    title: "Recommender Systems",
     description:
-      "Developing robust neural recommendation systems, deep sequence models, and predictive algorithms.",
+      "Sequential recommendation with Transformers (SASRec), graph neural networks and contrastive learning.",
   },
   {
-    title: "Fullstack Development",
+    title: "Evaluation",
     description:
-      "Architecting scalable web systems, database integrations, and robust API layouts.",
+      "Offline evaluation with NDCG@10, baselines, ablation studies, multi-seed experiments, Wilcoxon tests and Holm correction.",
   },
   {
-    title: "AI Engineering",
+    title: "ML Engineering",
     description:
-      "Designing Retrieval-Augmented Generation (RAG) platforms, vector spaces, and LLM implementations.",
+      "Tested Python with pytest, test-driven development and golden-file tests, and experiments that can be reproduced.",
+  },
+  {
+    title: "LLM and Retrieval",
+    description:
+      "Retrieval-Augmented Generation (RAG) apps with embeddings, pgvector and the Gemini API.",
   },
 ];
 
@@ -24,24 +29,24 @@ const AboutSection = () => {
       <Block id="about" title="About me.">
         <Reveal className="space-y-4 text-[0.95rem] leading-relaxed text-muted">
           <p className="text-ink">
-            Engineering intelligent systems with solid product execution.
+            Recommender systems, built to be tested and reproduced.
           </p>
           <p>
-            I am an Informatics graduate from Universitas Amikom Yogyakarta
-            specializing in Machine Learning and Fullstack Development. I am
-            driven by the challenge of bridging theoretical AI concepts with
-            production-ready codebases.
+            I am a Machine Learning Engineer focused on recommender systems,
+            with a Bachelor of Informatics (S.Kom) from Universitas Amikom
+            Yogyakarta. My thesis studied dual-view contrastive learning for
+            sequential recommendation (SASRec + GNN).
           </p>
           <p>
-            My hands-on experience spans building production-scale
-            Retrieval-Augmented Generation (RAG) platforms and researching deep
-            sequence recommendations using Transformer layers and Graph Neural
-            Networks (GNNs).
+            I then rebuilt that thesis model as a tested PyTorch package and
+            reran it against its own branches and baselines, with three seeds
+            and paired statistical tests. The thesis gain did not reproduce,
+            and I report that result as it is.
           </p>
           <p>
-            Additionally, my background in visual execution gives me an edge in
-            UI/UX collaboration, helping me deliver systems that are both
-            architecturally sound and user-focused.
+            I also build RAG apps, such as KnowledgeHub-AI, a multi-tenant
+            document Q&amp;A platform. Freelance graphic design work since 2023
+            keeps me careful with layout and handoff.
           </p>
         </Reveal>
       </Block>

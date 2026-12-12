@@ -5,74 +5,55 @@ import { ArrowUpRight, Github, X } from "lucide-react";
 
 const projects = [
   {
-    title: "KnowledgeHub-AI",
-    eyebrow: "AI / RAG · Production Product",
-    description: "AI-powered document intelligence system designed for multi-tenant internal knowledge management.",
-    problem: "Traditional text search fails to capture context, leading to manual document scanning and slow information discovery.",
-    solution: "Built a Retrieval-Augmented Generation (RAG) platform with multi-tenant secure boundaries, embedding document content into vector space to enable natural language querying with verifiable citations.",
-    technologies: [
-      "Next.js",
-      "Supabase",
-      "PostgreSQL",
-      "pgvector",
-      "Gemini AI",
-      "TypeScript",
-    ],
-    architecture: "Serverless data pipeline for PDF parsing, text chunking, and embedding generation stored in pgvector. Implemented Gemini-grounded query answering with source document highlight citations.",
+    title: "SimDCL v2",
+    eyebrow: "Reproducible re-examination of a sequential recommender",
+    description: "My thesis model (v1), a SASRec + GNN contrastive recommender, rebuilt as a tested PyTorch package and re-tested on MovieLens-1M, Steam and LFM-1b.",
+    problem: "My thesis reported that fusing a Transformer view and a session-graph GNN view with contrastive learning improves sequential recommendation. Those numbers came from a research notebook with silent bugs, single runs and baselines trained in a different pipeline.",
+    solution: "Rebuilt the notebook as a tested PyTorch package, fixed six silent bugs test-first, then reran all variants and baselines in one pipeline, three seeds each, with paired statistical tests and branch ablations.",
+    architecture: "PyTorch package with an experiment runner that records config, seed, commit and environment for every run, and a statistics layer for paired per-user Wilcoxon tests, Holm correction and effect sizes.",
     highlights: [
-      "Vector-based semantic search with pgvector indexing",
-      "Multi-tenant security architecture for document boundaries",
-      "Gemini API LLM integration for grounded reasoning",
-      "High performance serverless indexing pipelines",
+      "Fixed six silent bugs test-first; added 380 tests and golden files for every main variant",
+      "Built an experiment runner that records config, seed, commit and environment; reran all variants and baselines in one pipeline, three seeds each",
+      "Added paired per-user Wilcoxon tests, Holm correction, effect sizes and branch ablations",
     ],
-    // impact: "⚡ Improved information discovery speed by 80% with zero halluncination reference tracing.",
-    image: "/projects/knowledgehub-ai-preview.png",
-    liveUrl: "https://knowledgehub-ai-mu.vercel.app/",
-    githubUrl: "https://github.com/faisaaditya/knowledgehub-ai",
-  },
-  {
-    title: "Dual View Contrastive Learning (Thesis)",
-    eyebrow: "Machine Learning · Deep Learning Research",
-    description: "Sequential recommendation system using hybrid neural models with self-supervised contrastive learning.",
-    problem: "Captured user preferences in transaction sequences are highly dynamic, noisy, and subject to severe data sparsity issues.",
-    solution: "Designed a recommendation network coupling Transformer blocks (capturing long-term sequential preferences) with Graph Neural Networks (capturing global item-transition relationships) optimized via dual-view contrastive learning.",
+    impact: "The thesis gain did not reproduce. The dual-view model scored 7.9% (LFM-1b) and 5.1% (MovieLens-1M) lower NDCG@10 than its Transformer branch and tied on Steam.",
     technologies: [
       "PyTorch",
-      "Transformer",
+      "pytest",
+      "SciPy",
+      "SASRec",
       "GNN",
       "MovieLens-1M",
       "Steam",
-      "LFM1b",
+      "LFM-1b",
     ],
-    architecture: "Dual-encoder architecture combining GNN graphs and sequential multi-head attention. Optimized using InfoNCE loss to align representations across different augmentations.",
-    highlights: [
-      "Graph Neural Networks mapping item-to-item global interactions",
-      "Transformer self-attention layers recording sequence dynamics",
-      "Self-supervised contrastive learning framework to regularize sparsity",
-      "Benchmarked on MovieLens-1M, Steam, and LFM1b datasets",
-    ],
-    // impact: "📈 Outperformed baseline recommenders, raising HR@10 and NDCG@10 scores.",
-    image: "/projects/dual-view-preview.png",
+    image: "/projects/simdcl-v2-preview.png",
     liveUrl: null,
-    githubUrl: "https://github.com/faisaaditya/dual-view-contrastive-learning",
+    githubUrl: "https://github.com/faisaaditya/simdcl-v2",
   },
   {
-    title: "Personal Portfolio Website",
-    eyebrow: "Frontend Engineering · UX / UI Design",
-    description: "SaaS-landing style developer portfolio showcasing engineering impact and storytelling.",
-    problem: "Standard text-only resumes fail to demonstrate design sensitivity, interactivity, and product execution details.",
-    solution: "Developed a clean React codebase with modular components, smooth framer-motion reveals, and a scroll spy navigation overlay.",
-    technologies: ["React", "Vite", "Tailwind CSS", "Framer Motion", "EmailJS"],
-    architecture: "Component-driven React layout hosted on Vercel. Incorporates a unified state for scroll tracking (IntersectionObserver) and serverless email sending.",
+    title: "KnowledgeHub-AI",
+    eyebrow: "Multi-tenant RAG platform",
+    description: "Document Q&A for internal knowledge bases, with tenant isolation. Built and deployed.",
+    problem: "Keyword search over internal documents misses context, so people end up scanning documents by hand to find an answer.",
+    solution: "A Retrieval-Augmented Generation (RAG) platform: documents are embedded into pgvector, searched per tenant, and answered by Gemini with citations to the source documents.",
+    architecture: "Serverless pipeline for PDF parsing, chunking and pgvector embeddings. Tenant-scoped semantic search feeds grounded Gemini answers with citations.",
     highlights: [
-      "Framer Motion interaction and scroll-reveal system",
-      "Sticky blurred glassmorphism navigation overlays",
-      "Fully responsive responsive CSS grid layout",
+      "Built and deployed document Q&A for internal knowledge bases with tenant isolation",
+      "Built a serverless pipeline for PDF parsing, chunking and pgvector embeddings",
+      "Added tenant-scoped semantic search and grounded Gemini answers with citations",
     ],
-    // impact: "⚡ Score of 100% on performance and accessibility metrics.",
-    image: "/projects/portfolio-preview.png",
-    liveUrl: "https://faisaaditya.vercel.app/",
-    githubUrl: "https://github.com/Faisaaditya",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "pgvector",
+      "Gemini API",
+    ],
+    image: "/projects/knowledgehub-ai-preview.png",
+    liveUrl: "https://knowledgehub-ai-mu.vercel.app/",
+    githubUrl: "https://github.com/faisaaditya/knowledgehub-ai",
   },
 ];
 
@@ -198,14 +179,16 @@ const ProjectPanel = ({ project, onClose }) => {
                 Live Demo <ArrowUpRight className="h-4 w-4" />
               </a>
             )}
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-raised px-4 py-2 text-sm font-medium transition hover:bg-[#3a3a3a]"
-            >
-              <Github className="h-4 w-4" /> GitHub
-            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-raised px-4 py-2 text-sm font-medium transition hover:bg-[#3a3a3a]"
+              >
+                <Github className="h-4 w-4" /> GitHub
+              </a>
+            )}
           </div>
 
           <hr className="my-8 border-line" />
@@ -236,7 +219,7 @@ const ProjectPanel = ({ project, onClose }) => {
             </section>
             {project.impact && (
               <section>
-                <Label>Impact</Label>
+                <Label>Result</Label>
                 <p className="mt-2 text-ink">{project.impact}</p>
               </section>
             )}
@@ -276,8 +259,7 @@ const ProjectSection = () => {
       <div className="mb-5 lg:mb-4 lg:px-1 lg:pt-1">
         <h2 className="text-lg font-medium tracking-tight">Projects.</h2>
         <p className="mt-2 text-sm text-muted lg:mt-1">
-          Detailing the problem statements, architectural solutions, and
-          engineering outcomes.
+          Problem, approach and outcome for each project.
         </p>
       </div>
 

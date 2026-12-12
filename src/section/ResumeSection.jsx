@@ -7,56 +7,76 @@ const experience = [
     role: "Freelance Graphic Designer",
     period: "2023 – Present",
     description:
-      "Managed concept execution and production design workflows, collaborating with client teams to deliver layout assets. Engineered vector patterns and typography configurations ensuring production-ready visual asset handoffs.",
+      "Delivered layouts, typography and vector assets from concept to production-ready handoff.",
   },
 ];
 
 const education = {
   school: "Universitas Amikom Yogyakarta",
-  degree: "Bachelor of Informatics",
+  degree: "Bachelor of Informatics (S.Kom)",
+  period: "Sep 2022 – Jun 2026",
   gpa: "GPA 3.19 / 4.00",
+  thesis:
+    "Thesis: Dual-view contrastive learning for sequential recommendation (SASRec + GNN).",
   focus:
-    "Focus: Artificial Intelligence, Machine Learning, Data Mining, Software Engineering",
+    "Focus: Artificial Intelligence, Machine Learning, Data Mining, Software Engineering.",
 };
 
 const skillsGroups = [
   {
-    title: "AI / Machine Learning",
+    title: "Machine Learning",
     items: [
-      "Python",
       "PyTorch",
       "TensorFlow",
-      "Transformer",
-      "Graph Neural Network",
+      "Deep Learning",
+      "Recommender Systems",
+      "Sequential Recommendation",
+      "Transformers (SASRec)",
+      "Graph Neural Networks (GNN)",
       "Contrastive Learning",
-      "RAG",
-      "pgvector",
     ],
   },
   {
-    title: "Fullstack Development",
+    title: "Evaluation",
     items: [
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Next.js",
-      "Tailwind CSS",
-      "Supabase",
-      "PostgreSQL",
-      "REST API",
+      "Offline evaluation",
+      "NDCG@10",
+      "Baselines",
+      "Ablation studies",
+      "Multi-seed experiments",
+      "Wilcoxon test",
+      "Holm correction",
+      "SciPy",
     ],
   },
   {
-    title: "Tools & Infrastructure",
-    items: ["Git", "GitHub", "Vercel", "Google Gemini API", "SQL"],
+    title: "ML Engineering",
+    items: [
+      "Python",
+      "pytest",
+      "Test-driven development",
+      "Golden-file tests",
+      "Reproducible experiments",
+      "Git",
+      "GitHub",
+    ],
   },
-];
-
-const leadership = [
   {
-    role: "Vice Chairman",
-    org: "Independence Day Committee",
-    detail: "80th & 81st Indonesian Independence Day Celebration",
+    title: "LLM and Retrieval",
+    items: ["RAG", "Embeddings", "pgvector", "Gemini API"],
+  },
+  {
+    title: "Data and Web",
+    items: [
+      "SQL",
+      "PostgreSQL",
+      "Supabase",
+      "TypeScript",
+      "Next.js",
+      "React",
+      "REST API",
+      "Vercel",
+    ],
   },
 ];
 
@@ -77,7 +97,7 @@ const ResumeSection = () => {
       <Block title="Experience.">
         <Reveal>
           <p className="mb-6 text-[0.95rem] leading-relaxed text-muted">
-            An engineering-minded background with AI and product focus.
+            Alongside machine learning, I work as a freelance graphic designer.
           </p>
         </Reveal>
         <div className="space-y-6">
@@ -103,12 +123,13 @@ const ResumeSection = () => {
           <p className="flex flex-wrap items-center">
             <span className="font-medium">{education.school}</span>
             <Dot />
-            <Meta>{education.degree}</Meta>
-            <Dot />
-            <Meta>{education.gpa}</Meta>
+            <Meta>{education.period}</Meta>
+          </p>
+          <p className="mt-1 text-sm text-muted">
+            {education.degree}, {education.gpa}
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-muted">
-            {education.focus}
+            {education.thesis} {education.focus}
           </p>
         </Reveal>
       </Block>
@@ -136,21 +157,6 @@ const ResumeSection = () => {
             </Reveal>
           ))}
         </ol>
-      </Block>
-
-      <Divider />
-
-      <Block title="Leadership.">
-        {leadership.map((item) => (
-          <Reveal key={item.role}>
-            <p className="flex flex-wrap items-center">
-              <span className="font-medium">{item.role}</span>
-              <Dot />
-              <Meta>{item.org}</Meta>
-            </p>
-            <p className="mt-1.5 text-sm text-muted">{item.detail}</p>
-          </Reveal>
-        ))}
       </Block>
 
       <Divider />

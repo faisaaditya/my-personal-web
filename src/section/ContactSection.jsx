@@ -11,6 +11,7 @@ import { Block, Dot, Reveal } from "./ui";
 
 const socials = [
   { name: "GitHub", url: "https://github.com/Faisaaditya" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/faisaaditya" },
   { name: "Twitter/X", url: "https://x.com/Adityaatha_" },
   { name: "Instagram", url: "https://instagram.com/faisaadityaa" },
 ];
@@ -76,9 +77,9 @@ const ContactSection = () => {
       <Reveal>
         <p className="text-[0.95rem] leading-relaxed text-muted">
           <span className="text-ink">Let&apos;s build something together.</span>{" "}
-          Whether you&apos;re looking for a Machine Learning Engineer,
-          Fullstack Developer, or simply want to discuss AI, I&apos;d love to
-          hear from you.
+          Whether you&apos;re hiring a Machine Learning Engineer for
+          recommender systems, or want to talk about evaluation and
+          reproducibility, I&apos;d love to hear from you.
         </p>
       </Reveal>
 
