@@ -5,73 +5,69 @@ import { ArrowUpRight, Github, X } from "lucide-react";
 
 const projects = [
   {
-    title: "KnowledgeHub-AI",
-    eyebrow: "AI / RAG · Production Product",
-    description: "AI-powered document intelligence system designed for multi-tenant internal knowledge management.",
-    problem: "Traditional text search fails to capture context, leading to manual document scanning and slow information discovery.",
-    solution: "Built a Retrieval-Augmented Generation (RAG) platform with multi-tenant secure boundaries, embedding document content into vector space to enable natural language querying with verifiable citations.",
-    technologies: [
-      "Next.js",
-      "Supabase",
-      "PostgreSQL",
-      "pgvector",
-      "Gemini AI",
-      "TypeScript",
-    ],
-    architecture: "Serverless data pipeline for PDF parsing, text chunking, and embedding generation stored in pgvector. Implemented Gemini-grounded query answering with source document highlight citations.",
+    title: "SimDCL v2",
+    eyebrow: "Reproducible re-examination of a sequential recommender",
+    description: "My thesis model (v1), a SASRec + GNN contrastive recommender, rebuilt as a tested PyTorch package and re-tested on MovieLens-1M, Steam and LFM-1b.",
+    problem: "My thesis reported that fusing a Transformer view and a session-graph GNN view with contrastive learning improves sequential recommendation. Those numbers came from a research notebook with silent bugs, single runs and baselines trained in a different pipeline.",
+    solution: "Rebuilt the notebook as a tested PyTorch package, fixed six silent bugs test-first, then reran all variants and baselines in one pipeline, three seeds each, with paired statistical tests and branch ablations.",
+    architecture: "PyTorch package with an experiment runner that records config, seed, commit and environment for every run, and a statistics layer for paired per-user Wilcoxon tests, Holm correction and effect sizes.",
     highlights: [
-      "Vector-based semantic search with pgvector indexing",
-      "Multi-tenant security architecture for document boundaries",
-      "Gemini API LLM integration for grounded reasoning",
-      "High performance serverless indexing pipelines",
+      "Fixed six silent bugs test-first; added 380 tests and golden files for every main variant",
+      "Built an experiment runner that records config, seed, commit and environment; reran all variants and baselines in one pipeline, three seeds each",
+      "Added paired per-user Wilcoxon tests, Holm correction, effect sizes and branch ablations",
     ],
-    // impact: "⚡ Improved information discovery speed by 80% with zero halluncination reference tracing.",
-    image: "/projects/knowledgehub-ai-preview.png",
-    liveUrl: "https://knowledgehub-ai-mu.vercel.app/",
-    githubUrl: "https://github.com/faisaaditya/knowledgehub-ai",
-  },
-  {
-    title: "SimDCL v2: Re-examining My Thesis",
-    eyebrow: "Machine Learning · Reproducible Research",
-    description: "A reproducible re-examination of my thesis model, a dual-view (Transformer + GNN) contrastive learning recommender, which tests whether its reported gains hold under a stricter protocol.",
-    problem: "My thesis reported that fusing a Transformer view and a session-graph GNN view with contrastive learning beats SASRec. Those numbers came from a single seed, baselines trained in a different pipeline, and a notebook with several silent bugs.",
-    solution: "Rebuilt the notebook as a tested Python package, fixed six bugs test-first (B1 to B6), then reran every variant in one shared pipeline with three seeds and paired per-user statistical tests. The two most important thesis bugs can be restored verbatim to check whether they explain the original results.",
-    architecture: "PyTorch package with a reproducible experiment runner (records config, seed, commit and environment; refuses dirty trees and mismatched reruns), a statistics layer (Wilcoxon signed-rank, Holm correction, rank-biserial effect sizes), and branch diagnostics that evaluate trained checkpoints with one branch removed.",
-    highlights: [
-      "Finding: the thesis claim does not reproduce. A plain Transformer branch matches or beats the full dual-view model on all three datasets",
-      "The dual-view model scores 7.9% (LFM-1b) and 5.1% (MovieLens-1M) lower NDCG@10 than its own Transformer branch, and ties on Steam",
-      "Removing contrastive learning changes nothing measurable; it only makes the two branches redundant",
-      "380 tests, golden files for every main variant, and an independent code review per phase",
-    ],
-    impact: "An honest negative result: under the same pipeline and multiple seeds, the thesis's margin disappears. The likeliest cause is a weak baseline from a different pipeline.",
+    impact: "The thesis gain did not reproduce. The dual-view model scored 7.9% (LFM-1b) and 5.1% (MovieLens-1M) lower NDCG@10 than its Transformer branch and tied on Steam.",
     technologies: [
       "PyTorch",
-      "Transformer",
-      "GNN",
       "pytest",
       "SciPy",
+      "SASRec",
+      "GNN",
       "MovieLens-1M",
       "Steam",
       "LFM-1b",
     ],
     image: "/projects/simdcl-v2-preview.png",
     liveUrl: null,
-    githubUrl: null,
+    githubUrl: "https://github.com/faisaaditya/simdcl-v2",
+  },
+  {
+    title: "KnowledgeHub-AI",
+    eyebrow: "Multi-tenant RAG platform",
+    description: "Document Q&A for internal knowledge bases, with tenant isolation. Built and deployed.",
+    problem: "Keyword search over internal documents misses context, so people end up scanning documents by hand to find an answer.",
+    solution: "A Retrieval-Augmented Generation (RAG) platform: documents are embedded into pgvector, searched per tenant, and answered by Gemini with citations to the source documents.",
+    architecture: "Serverless pipeline for PDF parsing, chunking and pgvector embeddings. Tenant-scoped semantic search feeds grounded Gemini answers with citations.",
+    highlights: [
+      "Built and deployed document Q&A for internal knowledge bases with tenant isolation",
+      "Built a serverless pipeline for PDF parsing, chunking and pgvector embeddings",
+      "Added tenant-scoped semantic search and grounded Gemini answers with citations",
+    ],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "pgvector",
+      "Gemini API",
+    ],
+    image: "/projects/knowledgehub-ai-preview.png",
+    liveUrl: "https://knowledgehub-ai-mu.vercel.app/",
+    githubUrl: "https://github.com/faisaaditya/knowledgehub-ai",
   },
   {
     title: "Personal Portfolio Website",
-    eyebrow: "Frontend Engineering · UX / UI Design",
-    description: "SaaS-landing style developer portfolio showcasing engineering impact and storytelling.",
-    problem: "Standard text-only resumes fail to demonstrate design sensitivity, interactivity, and product execution details.",
-    solution: "Developed a clean React codebase with modular components, smooth framer-motion reveals, and a scroll spy navigation overlay.",
+    eyebrow: "Frontend · This site",
+    description: "The site you are on: a two-column portfolio built with React and Vite, deployed on Vercel.",
+    problem: "A text-only resume does not show the projects behind it.",
+    solution: "A single-page site with a scrolling project gallery and side-panel case studies for each project.",
     technologies: ["React", "Vite", "Tailwind CSS", "Framer Motion", "EmailJS"],
-    architecture: "Component-driven React layout hosted on Vercel. Incorporates a unified state for scroll tracking (IntersectionObserver) and serverless email sending.",
+    architecture: "Component-based React app on Vercel. The contact form sends email through EmailJS, with basic spam checks in the browser.",
     highlights: [
-      "Framer Motion interaction and scroll-reveal system",
-      "Sticky blurred glassmorphism navigation overlays",
-      "Fully responsive responsive CSS grid layout",
+      "Two-column layout: intro on the left, project gallery on the right",
+      "Framer Motion scroll-reveal animations",
+      "Responsive layout from phone to desktop",
     ],
-    // impact: "⚡ Score of 100% on performance and accessibility metrics.",
     image: "/projects/portfolio-preview.png",
     liveUrl: "https://faisaaditya.vercel.app/",
     githubUrl: "https://github.com/Faisaaditya",
@@ -240,7 +236,7 @@ const ProjectPanel = ({ project, onClose }) => {
             </section>
             {project.impact && (
               <section>
-                <Label>Impact</Label>
+                <Label>Result</Label>
                 <p className="mt-2 text-ink">{project.impact}</p>
               </section>
             )}
@@ -280,8 +276,7 @@ const ProjectSection = () => {
       <div className="mb-5 lg:mb-4 lg:px-1 lg:pt-1">
         <h2 className="text-lg font-medium tracking-tight">Projects.</h2>
         <p className="mt-2 text-sm text-muted lg:mt-1">
-          Detailing the problem statements, architectural solutions, and
-          engineering outcomes.
+          Problem, approach and outcome for each project.
         </p>
       </div>
 

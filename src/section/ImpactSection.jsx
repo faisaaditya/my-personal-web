@@ -2,38 +2,38 @@ import { Block, Reveal } from "./ui";
 
 const metrics = [
   {
-    metric: "AI Systems",
-    title: "Built & Integrated",
+    metric: "6 silent bugs",
+    title: "Fixed test-first",
     description:
-      "Designed recommendation engines, RAG pipelines, and deep learning sequence architectures.",
+      "Found in my thesis model (v1) and fixed in SimDCL v2, each with a test written before the fix.",
   },
   {
-    metric: "3 Public Datasets",
-    title: "Research Validated",
+    metric: "380 tests",
+    title: "Plus golden files",
     description:
-      "Trained and benchmarked recommendation systems on MovieLens, Steam, and LFM1b datasets.",
+      "Golden files cover every main variant of the model, so behaviour changes are caught.",
   },
   {
-    metric: "Production Ready",
-    title: "Fullstack AI Deployed",
+    metric: "3 datasets × 3 seeds",
+    title: "One pipeline",
     description:
-      "Built KnowledgeHub-AI with multi-tenancy, serverless vector pipelines, and citation validation.",
+      "All variants and baselines rerun on MovieLens-1M, Steam and LFM-1b, with config, seed, commit and environment recorded per run.",
   },
   {
-    metric: "Transformer + GNN",
-    title: "Advanced Recommendation",
+    metric: "−7.9% NDCG@10",
+    title: "An honest result",
     description:
-      "Implemented dual-encoder sequence recommendations with contrastive learning paradigms.",
+      "The thesis gain did not reproduce: the dual-view model scored 7.9% (LFM-1b) and 5.1% (MovieLens-1M) lower than its Transformer branch and tied on Steam.",
   },
 ];
 
 const ImpactSection = () => {
   return (
-    <Block id="impact" title="Impact.">
+    <Block id="impact" title="Highlights.">
       <Reveal>
         <p className="text-[0.95rem] leading-relaxed text-muted">
-          Measurable contributions to engineering and research. A snapshot of
-          performance metrics, architectural milestones, and scale.
+          Numbers from SimDCL v2, the reproducible re-examination of my thesis
+          model.
         </p>
       </Reveal>
       <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">

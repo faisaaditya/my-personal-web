@@ -48,7 +48,7 @@ const HeroSection = () => {
           <Reveal as="footer" className="mt-16 border-t border-line pt-6 text-sm text-muted">
             <p className="text-ink">Learning continuously.</p>
             <p className="mt-1">
-              Building robust AI systems & production-ready web applications.
+              Building recommender systems and RAG apps.
             </p>
             <p className="mt-6">
               © {new Date().getFullYear()} Faisa Aditya Athallah

@@ -3,18 +3,18 @@ import profileImage from "../assets/images/fotoProfile.jpg";
 import { Divider, Dot, Reveal } from "./ui";
 
 const marqueeSkills = [
-  "Python",
   "PyTorch",
-  "TensorFlow",
-  "Transformer",
+  "SASRec",
   "GNN",
+  "Contrastive Learning",
+  "NDCG@10",
+  "pytest",
+  "SciPy",
+  "TensorFlow",
   "RAG",
   "pgvector",
-  "Gemini AI",
+  "Gemini API",
   "Next.js",
-  "React",
-  "Supabase",
-  "PostgreSQL",
 ];
 
 const scrollToContact = () => {
@@ -35,27 +35,27 @@ const HomeSection = () => {
             Faisa Aditya Athallah
           </h1>
           <p className="text-sm text-muted">
-            Machine Learning Engineer · AI Native Fullstack Developer
+            Machine Learning Engineer · Recommender Systems
           </p>
         </div>
       </Reveal>
 
       <Reveal delay={0.08} className="mt-8">
         <p className="text-[1.375rem] font-medium leading-snug tracking-tight sm:text-2xl">
-          Building intelligent systems{" "}
-          <span className="text-muted">for production environments.</span>
+          Building recommender systems{" "}
+          <span className="text-muted">that are tested and reproducible.</span>
         </p>
       </Reveal>
 
       <Reveal delay={0.14} className="mt-5">
         <p className="text-[0.95rem] leading-relaxed text-muted">
-          I specialize in designing and deploying end-to-end intelligent
-          systems, focusing on{" "}
-          <span className="text-ink">Retrieval-Augmented Generation (RAG)</span>{" "}
-          applications, <span className="text-ink">neural recommendation engines</span>, and
-          high-performance{" "}
-          <span className="text-ink">fullstack scalable applications</span>{" "}
-          that solve real-world problems.
+          Machine Learning Engineer focused on{" "}
+          <span className="text-ink">recommender systems</span>. I rebuilt my
+          thesis model, a{" "}
+          <span className="text-ink">SASRec + GNN contrastive sequential recommender</span>,
+          as a tested, reproducible PyTorch package with multi-seed
+          experiments, baselines, ablations and statistical tests. I also
+          build <span className="text-ink">RAG apps</span>.
         </p>
       </Reveal>
 
