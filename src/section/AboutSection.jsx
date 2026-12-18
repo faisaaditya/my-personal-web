@@ -44,6 +44,11 @@ const AboutSection = () => {
             and I report that result as it is.
           </p>
           <p>
+            After that, I built a two-stage e-commerce recommender on real store logs:
+            rule-based candidates, a LightGBM reranker and a FastAPI service,
+            evaluated with a time-based split and leakage tests.
+          </p>
+          <p>
             I also build RAG apps, such as KnowledgeHub-AI, a multi-tenant
             document Q&amp;A platform. Freelance graphic design work since 2023
             keeps me careful with layout and handoff.

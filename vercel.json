@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/projects/CV-FaisaAditya.pdf",
+      "destination": "/projects/CV-FaisaAditya-EN.pdf",
+      "permanent": false
+    }
+  ]
+}
