@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import { ArrowDownToLine } from "lucide-react";
+import CvDownload from "./CvDownload";
 import { Block, Divider, Dot, Reveal } from "./ui";
 
 const experience = [
@@ -172,13 +172,7 @@ const ResumeSection = () => {
           ))}
         </ul>
         <Reveal className="mt-8">
-          <a
-            href="/projects/CV-FaisaAditya.pdf"
-            download="CV-FaisaAditya.pdf"
-            className="inline-flex items-center gap-1.5 rounded-full bg-raised px-4 py-2 text-sm font-medium transition hover:bg-[#3a3a3a]"
-          >
-            <ArrowDownToLine className="h-4 w-4" /> Download full CV
-          </a>
+          <CvDownload label="Download full CV" />
         </Reveal>
       </Block>
     </div>

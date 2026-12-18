@@ -1,5 +1,6 @@
-import { ArrowDownToLine, Github, Globe2, MapPin } from "lucide-react";
+import { Github, Globe2, MapPin } from "lucide-react";
 import profileImage from "../assets/images/fotoProfile.jpg";
+import CvDownload from "./CvDownload";
 import { Divider, Dot, Reveal } from "./ui";
 
 const marqueeSkills = [
@@ -85,13 +86,7 @@ const HomeSection = () => {
         >
           Get in touch
         </button>
-        <a
-          href="/projects/CV-FaisaAditya.pdf"
-          download="CV-FaisaAditya.pdf"
-          className="inline-flex items-center gap-1.5 rounded-full bg-raised px-4 py-2 text-sm font-medium text-ink transition hover:bg-[#3a3a3a] active:scale-[0.98]"
-        >
-          <ArrowDownToLine className="h-4 w-4" /> Download CV
-        </a>
+        <CvDownload />
         <a
           href="https://github.com/Faisaaditya"
           target="_blank"
