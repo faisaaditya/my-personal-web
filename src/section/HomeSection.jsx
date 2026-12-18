@@ -54,9 +54,10 @@ const HomeSection = () => {
           <span className="text-ink">recommender systems</span>. I rebuilt my
           thesis model, a{" "}
           <span className="text-ink">SASRec + GNN contrastive sequential recommender</span>,
-          as a tested, reproducible PyTorch package with multi-seed
-          experiments, baselines, ablations and statistical tests. I also
-          build <span className="text-ink">RAG apps</span>.
+          as a tested, reproducible PyTorch package, and built a{" "}
+          <span className="text-ink">two-stage e-commerce recommender</span> on
+          real store logs, served through FastAPI. I also build{" "}
+          <span className="text-ink">RAG apps</span>.
         </p>
       </Reveal>
 

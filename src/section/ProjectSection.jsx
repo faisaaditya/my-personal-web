@@ -32,16 +32,17 @@ const projects = [
     githubUrl: "https://github.com/faisaaditya/simdcl-v2",
   },
   {
-    title: "Two-stage E-commerce Recommender",
+    title: "Two-Stage E-commerce Recommender",
     eyebrow: "Candidate generation and LightGBM reranking on RetailRocket",
     description: "Predicts what a shopper will buy on their next visit from one store's views, add-to-carts and purchases, with a leakage-tested offline evaluation and a FastAPI service.",
     problem: "An online store wants a short list of products each visitor is likely to buy. Most buyers have no earlier visit, and offline numbers are easy to inflate: predicting at the moment of purchase gave Recall@10 0.95, mostly by echoing items viewed in the same session.",
     solution: "Moved the prediction point to the start of the purchase session and scored every model with one time-split harness. The main model is a rule-based candidate list (own add-to-carts and views, then co-visitation, then 7-day popularity); a LightGBM LambdaRank reranker reorders the same 200 candidates for buyers with history.",
     architecture: "Python package with an evaluation harness, candidate sources, point-in-time features and a LambdaRank ranker. FastAPI /recommend runs in Docker Compose, with optional MLflow tracking and ruff plus pytest in CI.",
     highlights: [
-      "Built one evaluation harness for every model: time-based split, prediction at session start, leakage tests and paired bootstrap confidence intervals",
-      "Beat global popularity almost tenfold on Recall@10 (0.2772 vs 0.0284) with a rule-based candidate list",
-      "Served it with FastAPI at p95 59–75 ms (8 concurrent requests on a laptop) in Docker Compose, with 111 tests in CI",
+      "Built an offline recommender that predicts what a shopper buys on their next visit, from 2.7M view, add-to-cart and purchase events, with a time-based split",
+      "Rule-based candidates (recent history, co-visitation, 7-day popularity) lifted Recall@10 from 0.028 (global popularity) to 0.277; a LightGBM LambdaRank reranker added only a small NDCG@10 gain, so it stays optional",
+      "Caught a leakage bug: predicting at purchase time gave Recall@10 of 0.95, so I moved the prediction point to the session start and added tests that later events don't change the output",
+      "Served with FastAPI and Docker (p95 59–75 ms at 8 concurrent requests); 111 tests, CI with ruff, optional MLflow",
     ],
     impact: "31% of test buyers find a product they went on to buy in their top 10. The LightGBM reranker raised NDCG@10 significantly but not Recall@10, so it failed the success rule set before the test run and stays optional.",
     technologies: [
